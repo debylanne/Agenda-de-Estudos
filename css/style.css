@@ -77,3 +77,13 @@ footer {
   display: block;
   font-size: 1.6rem;
 }
+
+.card.concluida {
+  border: 4px solid #159a5b;
+  background: #eafff3;
+}
+
+.card.concluida .card-title,
+.card.concluida .card-text {
+  text-decoration: line-through;
+}

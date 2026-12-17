@@ -10,3 +10,4 @@ Baixe o repositório e abra o `index.html` no navegador (precisa de internet por
 - Visual fofo em tons de rosa
 - Três atividades de exemplo em cards e contadores
 - Validação, cadastro e alerta de sucesso
+- Concluir/Reabrir e Excluir com modal de confirmação

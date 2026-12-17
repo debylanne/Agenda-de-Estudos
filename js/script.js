@@ -28,6 +28,22 @@ function criarCard(item) {
     criarElemento("p", "card-text", "Prioridade: " + item.prioridade)
   );
 
+  if (item.concluida) {
+    card.classList.add("concluida");
+  }
+
+  const botaoConcluir = criarElemento("button", "btn btn-success btn-sm me-2", item.concluida ? "Reabrir" : "Concluir");
+  botaoConcluir.addEventListener("click", function () {
+    alternarConclusao(item.id);
+  });
+
+  const botaoExcluir = criarElemento("button", "btn btn-outline-danger btn-sm", "Excluir");
+  botaoExcluir.addEventListener("click", function () {
+    abrirConfirmacao(item.id);
+  });
+
+  corpo.append(botaoConcluir, botaoExcluir);
+
   card.append(corpo);
   coluna.append(card);
   return coluna;
@@ -120,5 +136,29 @@ function cadastrarAtividade(evento) {
 }
 
 document.querySelector("#formulario").addEventListener("submit", cadastrarAtividade);
+
+let idParaExcluir = null;
+
+function alternarConclusao(id) {
+  const item = atividades.find(function (a) { return a.id === id; });
+  item.concluida = !item.concluida;
+  mostrarAtividades();
+}
+
+function abrirConfirmacao(id) {
+  idParaExcluir = id;
+  bootstrap.Modal.getOrCreateInstance(document.querySelector("#modal-excluir")).show();
+}
+
+function excluirAtividade() {
+  const posicao = atividades.findIndex(function (a) { return a.id === idParaExcluir; });
+  if (posicao !== -1) {
+    atividades.splice(posicao, 1);
+  }
+  bootstrap.Modal.getOrCreateInstance(document.querySelector("#modal-excluir")).hide();
+  mostrarAtividades();
+}
+
+document.querySelector("#confirmar-exclusao").addEventListener("click", excluirAtividade);
 
 mostrarAtividades();

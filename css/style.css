@@ -63,3 +63,17 @@ body {
 footer {
   font-weight: 700;
 }
+
+.contador {
+  background: #ffffff;
+  border: 3px solid #ffb3ca;
+  border-radius: 14px;
+  padding: 6px 2px;
+  font-size: 0.85rem;
+  font-weight: 700;
+}
+
+.contador strong {
+  display: block;
+  font-size: 1.6rem;
+}

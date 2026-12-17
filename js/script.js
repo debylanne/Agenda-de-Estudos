@@ -53,4 +53,72 @@ function mostrarAtividades() {
   atualizarContadores();
 }
 
+let proximoId = 4;
+
+function mostrarErro(campo, mensagem) {
+  document.querySelector("#erro-" + campo).textContent = mensagem;
+}
+
+function validarTexto(campo) {
+  const valor = document.querySelector("#" + campo).value.trim();
+  let mensagem = "";
+
+  if (valor === "") {
+    mensagem = "Preencha este campo.";
+  } else if (valor.length < 3) {
+    mensagem = "Digite pelo menos 3 caracteres.";
+  }
+
+  mostrarErro(campo, mensagem);
+  return mensagem === "";
+}
+
+function validarObrigatorio(campo, mensagem) {
+  const vazio = document.querySelector("#" + campo).value === "";
+  mostrarErro(campo, vazio ? mensagem : "");
+  return !vazio;
+}
+
+function mostrarAlerta(mensagem) {
+  const alerta = criarElemento("div", "alert alert-success alert-dismissible fade show", mensagem);
+  alerta.setAttribute("role", "alert");
+
+  const fechar = criarElemento("button", "btn-close", "");
+  fechar.type = "button";
+  fechar.setAttribute("data-bs-dismiss", "alert");
+  fechar.setAttribute("aria-label", "Fechar");
+
+  alerta.append(fechar);
+  document.querySelector("#area-alerta").replaceChildren(alerta);
+}
+
+function cadastrarAtividade(evento) {
+  evento.preventDefault();
+
+  const disciplinaOk = validarTexto("disciplina");
+  const atividadeOk = validarTexto("atividade");
+  const dataOk = validarObrigatorio("data", "Informe a data de entrega.");
+  const prioridadeOk = validarObrigatorio("prioridade", "Escolha a prioridade.");
+
+  if (!disciplinaOk || !atividadeOk || !dataOk || !prioridadeOk) {
+    return;
+  }
+
+  atividades.push({
+    id: proximoId,
+    disciplina: document.querySelector("#disciplina").value.trim(),
+    atividade: document.querySelector("#atividade").value.trim(),
+    data: document.querySelector("#data").value,
+    prioridade: document.querySelector("#prioridade").value,
+    concluida: false
+  });
+  proximoId++;
+
+  document.querySelector("#formulario").reset();
+  mostrarAlerta("Atividade cadastrada com sucesso!");
+  mostrarAtividades();
+}
+
+document.querySelector("#formulario").addEventListener("submit", cadastrarAtividade);
+
 mostrarAtividades();

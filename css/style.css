@@ -3,3 +3,63 @@
   color: #b0004f;
   font-weight: 700;
 }
+
+/* Visual fofo */
+body {
+  font-family: "Nunito", sans-serif;
+  color: #6b2d47;
+  background-color: #ffe4ee;
+  background-image: radial-gradient(#ffffff 7px, transparent 8px);
+  background-size: 42px 42px;
+  min-height: 100vh;
+}
+
+.topo {
+  background: #ffffff;
+  border-bottom: 6px dotted #ff9fbd;
+}
+
+.topo .navbar-brand {
+  font-family: "Fredoka", sans-serif;
+  font-weight: 700;
+  font-size: clamp(1.3rem, 6vw, 2rem);
+  color: #c93668;
+  white-space: normal;
+}
+
+.janela {
+  background: #ffffff;
+  border: 3px solid #ffb3ca;
+  border-radius: 28px;
+  box-shadow: 0 6px 0 #ffc9da;
+  overflow: hidden;
+}
+
+.janela-titulo {
+  margin: 0;
+  padding: 12px 16px;
+  font-family: "Fredoka", sans-serif;
+  font-size: 1.15rem;
+  background: #ffd0df;
+}
+
+.form-control,
+.form-select {
+  border: 2px solid #ffc1d4;
+  border-radius: 50px;
+}
+
+.btn-fofo {
+  font-weight: 900;
+  color: #6b2d47;
+  background: #ffb3ca;
+  border-radius: 50px;
+}
+
+.btn-fofo:hover {
+  background: #ff9fbd;
+}
+
+footer {
+  font-weight: 700;
+}

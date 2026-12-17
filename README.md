@@ -7,3 +7,4 @@ Baixe o repositório e abra o `index.html` no navegador (precisa de internet por
 
 ## O que funciona
 - Estrutura da página com navbar, formulário e rodapé
+- Visual fofo em tons de rosa

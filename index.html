@@ -56,6 +56,21 @@
       </section>
 
       <section class="col-12 col-lg-8">
+        <div class="row g-2 mb-3">
+          <div class="col-12 col-sm-8">
+            <label for="busca" class="form-label">Buscar</label>
+            <input type="text" id="busca" class="form-control" placeholder="Disciplina ou atividade">
+          </div>
+          <div class="col-12 col-sm-4">
+            <label for="filtro" class="form-label">Prioridade</label>
+            <select id="filtro" class="form-select">
+              <option value="Todas">Todas</option>
+              <option>Alta</option>
+              <option>Média</option>
+              <option>Baixa</option>
+            </select>
+          </div>
+        </div>
         <p id="mensagem-vazia" class="text-center fw-bold d-none">Nenhuma atividade encontrada.</p>
         <div id="lista" class="row g-3"></div>
       </section>

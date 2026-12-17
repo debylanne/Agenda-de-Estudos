@@ -60,6 +60,15 @@ function mostrarAtividades() {
   const lista = document.querySelector("#lista");
   let visiveis = atividades;
 
+  const texto = document.querySelector("#busca").value.trim().toLowerCase();
+  const prioridade = document.querySelector("#filtro").value;
+
+  visiveis = atividades.filter(function (item) {
+    const combinaTexto = item.disciplina.toLowerCase().includes(texto) || item.atividade.toLowerCase().includes(texto);
+    const combinaPrioridade = prioridade === "Todas" || item.prioridade === prioridade;
+    return combinaTexto && combinaPrioridade;
+  });
+
   lista.innerHTML = "";
   visiveis.forEach(function (item) {
     lista.append(criarCard(item));
@@ -160,5 +169,8 @@ function excluirAtividade() {
 }
 
 document.querySelector("#confirmar-exclusao").addEventListener("click", excluirAtividade);
+
+document.querySelector("#busca").addEventListener("input", mostrarAtividades);
+document.querySelector("#filtro").addEventListener("change", mostrarAtividades);
 
 mostrarAtividades();
